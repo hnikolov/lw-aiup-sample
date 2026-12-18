@@ -1,5 +1,8 @@
 <!doctype html><html><body>
-<input id="t"><button id="add">Add</button><ul id="list"></ul>
+<input id="t"><button id="add">Add</button>
+<button id="backup">Backup</button>
+<p id="msg" role="status"></p>
+<ul id="list"></ul>
 <script>
 const KEY = "notes_v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
@@ -7,5 +10,15 @@ const render = () => {
   list.replaceChildren(...load().map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
 };
 add.onclick = () => { const v = t.value.trim(); if (!v) return; localStorage.setItem(KEY, JSON.stringify([...load(), v])); t.value = ""; render(); };
+const show = text => { msg.textContent = text; };
+const localDate = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+backup.onclick = () => {
+  const data = { app: "quick-notes", version: 1, createdAt: new Date().toISOString(), notes: load() };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `quick-notes-backup-${localDate()}.json` });
+  document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  show(`Backed up ${data.notes.length} notes.`);
+};
 render();
 </script></body></html>
