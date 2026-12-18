@@ -3,7 +3,9 @@
 <script>
 const KEY = "notes_v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-const render = () => { list.innerHTML = load().map(n => `<li>${n}</li>`).join(""); };
+const render = () => {
+  list.replaceChildren(...load().map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
+};
 add.onclick = () => { const v = t.value.trim(); if (!v) return; localStorage.setItem(KEY, JSON.stringify([...load(), v])); t.value = ""; render(); };
 render();
 </script></body></html>
