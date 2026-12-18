@@ -1,0 +1,9 @@
+<!doctype html><html><body>
+<input id="t"><button id="add">Add</button><ul id="list"></ul>
+<script>
+const KEY = "notes_v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const render = () => { list.innerHTML = load().map(n => `<li>${n}</li>`).join(""); };
+add.onclick = () => { const v = t.value.trim(); if (!v) return; localStorage.setItem(KEY, JSON.stringify([...load(), v])); t.value = ""; render(); };
+render();
+</script></body></html>
