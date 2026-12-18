@@ -12,4 +12,13 @@ Users capture short plain-text notes and see all of them in one list that surviv
 - Keep working when stored notes are corrupted or storage is full.
 - Not here: saving notes to a file → F02
 
-_Criteria: run /reverse-engineer on this area._
+## Acceptance criteria
+- **F01.1** [auto] Adding a note shows it at the end of the list and empties the input field.
+- **F01.2** [auto] Spaces at the start and end of a note are removed before it is saved.
+- **F01.3** [auto] A note that is empty or only spaces is not added; nothing happens.
+- **F01.4** [auto] Notes are listed in the order they were added, oldest first.
+- **F01.5** [auto] Notes are still there after a reload.
+- **F01.6** [auto] (planned) If the stored notes cannot be read, the app tells the user and keeps the unreadable data;
+  adding a note does not overwrite it.
+- **F01.7** [auto] (planned) Notes are shown exactly as typed, as plain text: `<b>x</b>` appears as those characters and
+  never runs as markup.
