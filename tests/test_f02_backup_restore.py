@@ -135,3 +135,13 @@ def test_f02_10_storage_full_keeps_old_notes(page):
     assert "storage is full" in page.locator("#msg").inner_text()
     page.reload()
     assert notes_on_screen(page) == ["keep"]
+
+
+def test_f02_8_backup_and_restore_offline(page, context):
+    page.goto("/")
+    add_notes(page, "a")
+    context.set_offline(True)
+    _, data = download_backup(page)
+    assert data["notes"] == ["a"]
+    restore(page, backup_file(["b", "c"]))
+    assert notes_on_screen(page) == ["b", "c"]

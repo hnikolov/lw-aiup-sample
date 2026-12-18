@@ -20,5 +20,5 @@ Users capture short plain-text notes and see all of them in one list that surviv
 - **F01.5** [auto] Notes are still there after a reload.
 - **F01.6** [auto] (planned) If the stored notes cannot be read, the app tells the user and keeps the unreadable data;
   adding a note does not overwrite it.
-- **F01.7** [auto] (planned) Notes are shown exactly as typed, as plain text: `<b>x</b>` appears as those characters and
+- **F01.7** [auto] Notes are shown exactly as typed, as plain text: `<b>x</b>` appears as those characters and
   never runs as markup.
