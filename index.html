@@ -23,16 +23,44 @@ backup.onclick = () => {
   show(`Backed up ${data.notes.length} notes.`);
 };
 restore.onclick = () => file.click();
+// Stored notes with their status: unreadable data is reported, not hidden (F02.7).
+const readNotes = () => {
+  const raw = localStorage.getItem(KEY);
+  if (raw === null) return { notes: [], unreadable: false };
+  try {
+    const notes = JSON.parse(raw);
+    return Array.isArray(notes) ? { notes, unreadable: false } : { notes: [], unreadable: true };
+  } catch { return { notes: [], unreadable: true }; }
+};
+// Checks a backup file's text against the format in docs/domain.md; returns { notes } or { error }.
+const validateBackup = text => {
+  const invalid = { error: "This file is not a valid Quick Notes backup. Your notes were not changed." };
+  let data;
+  try { data = JSON.parse(text); } catch { return invalid; }
+  if (!data || data.app !== "quick-notes" || !Number.isInteger(data.version)) return invalid;
+  if (data.version > 1) return { error: "This backup was made by a newer version of the app. Please update the app first." };
+  const ok = Array.isArray(data.notes) && data.notes.every(n => typeof n === "string" && n.trim() !== "" && n === n.trim());
+  return ok ? { notes: data.notes } : invalid;
+};
 file.onchange = async () => {
   const chosen = file.files[0];
   file.value = "";
   if (!chosen) return;
-  const backupNotes = JSON.parse(await chosen.text()).notes;
-  const current = load();
-  if (!confirm(`Replace ${current.length} notes with ${backupNotes.length} notes from the backup?`)) { show("Restore cancelled."); return; }
-  localStorage.setItem(KEY, JSON.stringify(backupNotes));
+  const backup = validateBackup(await chosen.text());
+  if (backup.error) { show(backup.error); return; }
+  const current = readNotes();
+  const question = current.unreadable
+    ? `Replace the unreadable stored notes with ${backup.notes.length} notes from the backup?`
+    : `Replace ${current.notes.length} notes with ${backup.notes.length} notes from the backup?`;
+  if (!confirm(question)) { show("Restore cancelled."); return; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(backup.notes)); // one write: all or nothing (F02.10)
+  } catch {
+    show("The notes could not be restored because the browser storage is full. Your notes were not changed.");
+    return;
+  }
   render();
-  show(`Restored ${backupNotes.length} notes.`);
+  show(`Restored ${backup.notes.length} notes.`);
 };
 render();
 </script></body></html>

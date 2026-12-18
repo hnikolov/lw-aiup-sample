@@ -80,3 +80,58 @@ def test_f02_4_restore_replaces_in_order_and_survives_reload(page):
     assert notes_on_screen(page) == ["z", "a", "m"]
     page.reload()
     assert notes_on_screen(page) == ["z", "a", "m"]
+
+
+import pytest
+
+
+def raw_file(text):
+    return {"name": "backup.json", "mimeType": "application/json", "buffer": text.encode()}
+
+
+@pytest.mark.parametrize("payload", [
+    raw_file("this is not json"),
+    raw_file(json.dumps({"app": "other-app", "version": 1, "notes": ["x"]})),
+    raw_file(json.dumps({"app": "quick-notes", "version": 1})),
+    raw_file(json.dumps({"app": "quick-notes", "version": 1, "notes": ["ok", ""]})),
+    raw_file(json.dumps({"app": "quick-notes", "version": 1, "notes": ["ok", 42]})),
+], ids=["not-json", "wrong-app", "no-notes", "empty-note", "number-note"])
+def test_f02_5_invalid_files_rejected(page, payload):
+    page.goto("/")
+    add_notes(page, "keep")
+    assert restore(page, payload) is None
+    message = page.locator("#msg").inner_text()
+    assert "not a valid" in message and "not changed" in message
+    page.reload()
+    assert notes_on_screen(page) == ["keep"]
+
+
+def test_f02_6_newer_version_rejected(page):
+    page.goto("/")
+    add_notes(page, "keep")
+    assert restore(page, backup_file(["x"], version=2)) is None
+    assert "newer version of the app" in page.locator("#msg").inner_text()
+    page.reload()
+    assert notes_on_screen(page) == ["keep"]
+
+
+def test_f02_7_restore_over_unreadable_storage(page):
+    page.goto("/")
+    page.evaluate("localStorage.setItem('notes_v1', '{oops')")
+    page.reload()
+    message = restore(page, backup_file(["x", "y"]))
+    assert message == "Replace the unreadable stored notes with 2 notes from the backup?"
+    page.reload()
+    assert notes_on_screen(page) == ["x", "y"]
+
+
+def test_f02_10_storage_full_keeps_old_notes(page):
+    page.goto("/")
+    add_notes(page, "keep")
+    page.evaluate("""() => {
+        Storage.prototype.setItem = function () { throw new DOMException("full", "QuotaExceededError"); };
+    }""")
+    restore(page, backup_file(["x"]))
+    assert "storage is full" in page.locator("#msg").inner_text()
+    page.reload()
+    assert notes_on_screen(page) == ["keep"]
