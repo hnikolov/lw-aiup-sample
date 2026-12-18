@@ -33,3 +33,50 @@ def test_f02_2_backup_with_no_notes(page):
     page.goto("/")
     _, data = download_backup(page)
     assert data["notes"] == []
+
+
+def backup_file(notes, **overrides):
+    data = {"app": "quick-notes", "version": 1, "createdAt": "2026-12-18T09:30:00Z", "notes": notes, **overrides}
+    return {"name": "backup.json", "mimeType": "application/json", "buffer": json.dumps(data).encode()}
+
+
+def restore(page, payload, accept=True):
+    """Pick a backup file, answer the confirmation, wait for the app's message.
+
+    Returns the confirmation text, or None if the app showed none (e.g. it rejected the file).
+    """
+    seen = []
+
+    def on_dialog(dialog):
+        seen.append(dialog.message)
+        dialog.accept() if accept else dialog.dismiss()
+
+    page.evaluate("document.querySelector('#msg').textContent = ''")
+    page.on("dialog", on_dialog)
+    page.set_input_files("#file", payload)
+    page.wait_for_function("document.querySelector('#msg').textContent !== ''")
+    page.remove_listener("dialog", on_dialog)
+    return seen[0] if seen else None
+
+
+def notes_on_screen(page):
+    return page.locator("#list li").all_inner_texts()
+
+
+def test_f02_3_confirm_states_counts_and_cancel_keeps_notes(page):
+    page.goto("/")
+    add_notes(page, "a", "b")
+    message = restore(page, backup_file(["x", "y", "z"]), accept=False)
+    assert message == "Replace 2 notes with 3 notes from the backup?"
+    assert notes_on_screen(page) == ["a", "b"]
+    page.reload()
+    assert notes_on_screen(page) == ["a", "b"]
+
+
+def test_f02_4_restore_replaces_in_order_and_survives_reload(page):
+    page.goto("/")
+    add_notes(page, "old")
+    restore(page, backup_file(["z", "a", "m"]))
+    assert notes_on_screen(page) == ["z", "a", "m"]
+    page.reload()
+    assert notes_on_screen(page) == ["z", "a", "m"]

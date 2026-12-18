@@ -1,6 +1,8 @@
 <!doctype html><html><body>
 <input id="t"><button id="add">Add</button>
 <button id="backup">Backup</button>
+<button id="restore">Restore</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
 <p id="msg" role="status"></p>
 <ul id="list"></ul>
 <script>
@@ -19,6 +21,18 @@ backup.onclick = () => {
   const a = Object.assign(document.createElement("a"), { href: url, download: `quick-notes-backup-${localDate()}.json` });
   document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   show(`Backed up ${data.notes.length} notes.`);
+};
+restore.onclick = () => file.click();
+file.onchange = async () => {
+  const chosen = file.files[0];
+  file.value = "";
+  if (!chosen) return;
+  const backupNotes = JSON.parse(await chosen.text()).notes;
+  const current = load();
+  if (!confirm(`Replace ${current.length} notes with ${backupNotes.length} notes from the backup?`)) { show("Restore cancelled."); return; }
+  localStorage.setItem(KEY, JSON.stringify(backupNotes));
+  render();
+  show(`Restored ${backupNotes.length} notes.`);
 };
 render();
 </script></body></html>
