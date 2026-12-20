@@ -14,8 +14,19 @@ const render = () => {
   count.textContent = notes.length === 1 ? "1 note" : `${notes.length} notes`;
   list.replaceChildren(...notes.map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
 };
-add.onclick = () => { const v = t.value.trim(); if (!v) return; localStorage.setItem(KEY, JSON.stringify([...load(), v])); t.value = ""; render(); };
 const show = text => { msg.textContent = text; };
+add.onclick = () => {
+  const v = t.value.trim();
+  if (!v) return;
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...load(), v]));
+  } catch {
+    show("The note could not be saved because the browser storage is full. Free up space and try again.");
+    return;
+  }
+  t.value = "";
+  render();
+};
 const localDate = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 backup.onclick = () => {

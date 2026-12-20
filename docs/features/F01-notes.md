@@ -25,3 +25,5 @@ Users capture short plain-text notes and see all of them in one list that surviv
   never runs as markup.
 - **F01.8** [auto] The number of notes is shown above the list and stays current after adding, reloading and
   restoring: "0 notes", "1 note", "2 notes", ….
+- **F01.9** [auto] If a new note cannot be saved because storage is full, the user gets a message, the typed
+  text stays in the input field and the stored notes are unchanged.

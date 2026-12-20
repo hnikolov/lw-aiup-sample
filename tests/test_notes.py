@@ -84,3 +84,17 @@ def test_f01_8_note_count_shown_above_list(page):
     )
     page.wait_for_selector("#msg:has-text('Restored 3 notes.')")
     assert count.inner_text() == "3 notes"
+
+
+def test_f01_9_storage_full_keeps_typed_text(page):
+    page.goto("/")
+    add_notes(page, "keep")
+    page.evaluate("""() => {
+        Storage.prototype.setItem = function () { throw new DOMException("full", "QuotaExceededError"); };
+    }""")
+    add_notes(page, "new note")
+    page.wait_for_selector("#msg:has-text('storage is full')")
+    assert page.input_value("#t") == "new note"
+    assert notes_on_screen(page) == ["keep"]
+    page.reload()
+    assert notes_on_screen(page) == ["keep"]
