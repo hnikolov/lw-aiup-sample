@@ -1,3 +1,6 @@
+import json
+
+
 def add_notes(page, *texts):
     for text in texts:
         page.fill("#t", text)
@@ -59,3 +62,25 @@ def test_f01_7_note_shown_as_plain_text(page):
     assert notes_on_screen(page) == texts
     # No element was created from the text, so no markup or script from it can run.
     assert page.locator("#list li *").count() == 0
+
+
+def test_f01_8_note_count_shown_above_list(page):
+    page.goto("/")
+    count = page.locator("#count")
+    assert count.inner_text() == "0 notes"
+    # The count sits above the list.
+    assert count.bounding_box()["y"] < page.locator("#list").bounding_box()["y"]
+    add_notes(page, "one")
+    assert count.inner_text() == "1 note"
+    add_notes(page, "two")
+    assert count.inner_text() == "2 notes"
+    page.reload()
+    assert count.inner_text() == "2 notes"
+    # Restoring a backup updates the count.
+    backup = {"app": "quick-notes", "version": 1, "createdAt": "2026-12-18T09:30:00Z", "notes": ["a", "b", "c"]}
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.set_input_files(
+        "#file", {"name": "backup.json", "mimeType": "application/json", "buffer": json.dumps(backup).encode()}
+    )
+    page.wait_for_selector("#msg:has-text('Restored 3 notes.')")
+    assert count.inner_text() == "3 notes"

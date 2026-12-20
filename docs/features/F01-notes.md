@@ -5,6 +5,7 @@ Users capture short plain-text notes and see all of them in one list that surviv
 ## Scope
 - Add a note.
 - List all notes in the order they were added.
+- Show how many notes there are.
 - Keep notes across reloads and restarts.
 - Delete a note.
 - Edit a note.
@@ -22,3 +23,5 @@ Users capture short plain-text notes and see all of them in one list that surviv
   adding a note does not overwrite it.
 - **F01.7** [auto] Notes are shown exactly as typed, as plain text: `<b>x</b>` appears as those characters and
   never runs as markup.
+- **F01.8** [auto] The number of notes is shown above the list and stays current after adding, reloading and
+  restoring: "0 notes", "1 note", "2 notes", ….

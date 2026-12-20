@@ -4,12 +4,15 @@
 <button id="restore">Restore</button>
 <input id="file" type="file" accept=".json,application/json" hidden>
 <p id="msg" role="status"></p>
+<p id="count"></p>
 <ul id="list"></ul>
 <script>
 const KEY = "notes_v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 const render = () => {
-  list.replaceChildren(...load().map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
+  const notes = load();
+  count.textContent = notes.length === 1 ? "1 note" : `${notes.length} notes`;
+  list.replaceChildren(...notes.map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
 };
 add.onclick = () => { const v = t.value.trim(); if (!v) return; localStorage.setItem(KEY, JSON.stringify([...load(), v])); t.value = ""; render(); };
 const show = text => { msg.textContent = text; };
