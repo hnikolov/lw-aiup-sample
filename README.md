@@ -1,7 +1,7 @@
 # Quick Notes: an lw-aiup sample
 
 A tiny notes app (one `index.html`, no build step, data in the browser) used to show
-[lightweight AIUP (lw-aiup)](#) in practice: a Claude Code plugin that keeps a permanent, tested record of what an
+[lightweight AIUP (lw-aiup)](https://github.com/hnikolov/lw-aiup) in practice: a Claude Code plugin that keeps a permanent, tested record of what an
 app does.
 
 The app is deliberately small. The interesting part is its **git history**: each commit is one step of the
