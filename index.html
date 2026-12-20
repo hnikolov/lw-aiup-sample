@@ -31,6 +31,7 @@ add.onclick = () => {
     return;
   }
   t.value = "";
+  q.value = ""; // F04.6
   render();
 };
 const localDate = (d = new Date()) =>
@@ -79,6 +80,7 @@ file.onchange = async () => {
     show("The notes could not be restored because the browser storage is full. Your notes were not changed.");
     return;
   }
+  q.value = ""; // F04.6
   render();
   show(`Restored ${backup.notes.length} notes.`);
 };

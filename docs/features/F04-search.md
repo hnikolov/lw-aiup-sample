@@ -19,9 +19,9 @@ Users find notes in their note list by typing part of the text.
   only spaces shows the whole note list.
 - **F04.5** [auto] While a search is active, the count above the list shows matching notes of all notes:
   "0 of 7 notes", "2 of 7 notes", "1 of 1 note". Without a search the count is as in F01.8.
-- **F04.6** [auto] (planned) Adding a note (F01.1) or a confirmed restore (F02.4) empties the search, so the whole
+- **F04.6** [auto] Adding a note (F01.1) or a confirmed restore (F02.4) empties the search, so the whole
   note list is shown, including the new notes.
-- **F04.7** [auto] (planned) When adding or restoring changes no notes (empty note F01.3, storage full F01.9 or
+- **F04.7** [auto] When adding or restoring changes no notes (empty note F01.3, storage full F01.9 or
   F02.10, invalid file F02.5 or F02.6, cancelled restore F02.3), the search text and the shown notes stay as they
   were.
 - **F04.8** [auto] After a reload the search is empty and the whole note list is shown.
