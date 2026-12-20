@@ -7,6 +7,7 @@
 | Note list | All notes of the user, in the order they were added. | |
 | Backup file | A file containing all notes, used to restore them. | export, dump |
 | Restore | Replacing all notes on the device with the notes of a backup file. | import, load |
+| Search text | Text the user types to show only the notes that contain it, ignoring upper and lower case. Never stored. | filter, query |
 
 ## Storage
 ### `localStorage["notes_v1"]`

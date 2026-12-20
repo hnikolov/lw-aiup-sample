@@ -12,6 +12,7 @@ Users capture short plain-text notes and see all of them in one list that surviv
 - Show a helpful message when there are no notes yet.
 - Keep working when stored notes are corrupted or storage is full.
 - Not here: saving notes to a file → F02
+- Not here: finding notes by text → F04
 
 ## Acceptance criteria
 - **F01.1** [auto] Adding a note shows it at the end of the list and empties the input field.

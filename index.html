@@ -4,16 +4,22 @@
 <button id="restore">Restore</button>
 <input id="file" type="file" accept=".json,application/json" hidden>
 <p id="msg" role="status"></p>
+<input id="q" type="search" placeholder="Search notes" autocomplete="off">
 <p id="count"></p>
 <ul id="list"></ul>
 <script>
 const KEY = "notes_v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+// Shows the notes that contain the search text, ignoring case (F04); all notes when the search is empty.
 const render = () => {
   const notes = load();
-  count.textContent = notes.length === 1 ? "1 note" : `${notes.length} notes`;
-  list.replaceChildren(...notes.map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
+  const search = q.value.trim().toLowerCase();
+  const shown = search ? notes.filter(n => n.toLowerCase().includes(search)) : notes;
+  const total = notes.length === 1 ? "1 note" : `${notes.length} notes`;
+  count.textContent = search ? `${shown.length} of ${total}` : total;
+  list.replaceChildren(...shown.map(n => { const li = document.createElement("li"); li.textContent = n; return li; }));
 };
+q.oninput = render;
 const show = text => { msg.textContent = text; };
 add.onclick = () => {
   const v = t.value.trim();
