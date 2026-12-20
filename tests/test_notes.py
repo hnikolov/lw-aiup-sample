@@ -1,18 +1,6 @@
 import json
 
-
-def add_notes(page, *texts):
-    for text in texts:
-        page.fill("#t", text)
-        page.click("#add")
-
-
-def notes_on_screen(page):
-    return page.locator("#list li").all_inner_texts()
-
-
-def stored_notes(page):
-    return page.evaluate("JSON.parse(localStorage.getItem('notes_v1'))")
+from helpers import add_notes, notes_on_screen, stored_notes
 
 
 def test_add_note(page):
