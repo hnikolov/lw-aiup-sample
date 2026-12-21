@@ -4,6 +4,8 @@ A tiny notes app (one `index.html`, no build step, data in the browser) used to 
 [lightweight AIUP (lw-aiup)](https://github.com/hnikolov/lw-aiup) in practice: a Claude Code plugin that keeps a permanent, tested record of what an
 app does.
 
+**[Try the app](https://hnikolov.github.io/lw-aiup-sample/)**: it runs in your browser, and your notes stay on your device.
+
 The app is deliberately small. The interesting part is its **git history**: each commit is one step of the
 process, so you can see what each step produces.
 
@@ -32,7 +34,8 @@ Later commits only update `docs/conventions.md` to newer lw-aiup versions.
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder: `python -m http.server`.
+Use it online at https://hnikolov.github.io/lw-aiup-sample/, open `index.html` in a browser, or serve the folder:
+`python -m http.server`.
 
 Tests need Python:
 
