@@ -11,7 +11,9 @@ process, so you can see what each step produces.
 
 ## Read the history
 
-The app started as existing code without specs (tag `v0.9.0`) and was brought under lw-aiup up to release `v1.0.0`.
+The app started as existing code without specs (tag `v0.9.0`) and was brought under lw-aiup in release `v1.0.0`.
+Release `v1.1.0` then shows everyday work: a small change, a bug fix and a new feature.
+Each step is explained in the [tutorial](https://hnikolov.github.io/lw-aiup/).
 
 | Step | Commit | What you see |
 |---|---|---|
@@ -22,8 +24,12 @@ The app started as existing code without specs (tag `v0.9.0`) and was brought un
 | `/impl-plan F02`, implement | `c925b40` … `0adc4eb` | One commit per phase: the injection bug fixed first (F01.7), then backup, restore, failure cases, offline. Spec, code and tests change together. |
 | `/accept` | `6ff123c` | Missing tests for F01 added. |
 | `/release 1.0.0` | `d0bced8` (`v1.0.0`) | `docs/release-notes.md`: what is new for users, and how it was verified. |
+| [Small change](https://hnikolov.github.io/lw-aiup/examples/small-change.html) | `19d1b68` | Asked in plain words, no command: the note count, with its criterion F01.8 and test in one commit. |
+| [Bug fix](https://hnikolov.github.io/lw-aiup/examples/bug-fix.html) | `625add1` | A user's report reproduced as a failing test, then fixed; new criterion F01.9. |
+| [New feature](https://hnikolov.github.io/lw-aiup/examples/new-feature.html): `/features`, `/spec F04`, `/impl-plan F04`, `/accept F04` | `02f6d14` … `f67e5d6` | Search: a new area F04, eight criteria, built in three commits. |
+| [`/release 1.1.0`](https://hnikolov.github.io/lw-aiup/examples/release.html) | `a3210f5` (`v1.1.0`) | Search and the note count under "New", the bug fix under "Fixed". |
 
-Later commits only update `docs/conventions.md` to newer lw-aiup versions.
+Other commits are housekeeping: newer lw-aiup conventions, the README, `.gitignore`.
 
 ## Where to look
 
