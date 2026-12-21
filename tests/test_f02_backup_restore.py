@@ -63,7 +63,9 @@ def raw_file(text):
     raw_file(json.dumps({"app": "quick-notes", "version": 1})),
     raw_file(json.dumps({"app": "quick-notes", "version": 1, "notes": ["ok", ""]})),
     raw_file(json.dumps({"app": "quick-notes", "version": 1, "notes": ["ok", 42]})),
-], ids=["not-json", "wrong-app", "no-notes", "empty-note", "number-note"])
+    raw_file(json.dumps({"app": "quick-notes", "version": 1, "notes": ["ok", "   "]})),
+    raw_file(json.dumps({"app": "quick-notes", "version": 1, "notes": ["ok", " x "]})),
+], ids=["not-json", "wrong-app", "no-notes", "empty-note", "number-note", "blank-note", "untrimmed-note"])
 def test_f02_5_invalid_files_rejected(page, payload):
     page.goto("/")
     add_notes(page, "keep")

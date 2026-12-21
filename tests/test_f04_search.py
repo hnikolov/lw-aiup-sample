@@ -8,7 +8,16 @@ def search(page, text):
 def test_f04_1_shows_only_matching_notes_in_order(page):
     page.goto("/")
     add_notes(page, "buy milk", "call mum", "milk tea")
-    search(page, "milk")
+    # Type one character at a time: the list follows every change, no button pressed.
+    box = page.locator("#q")
+    box.press_sequentially("m")
+    assert notes_on_screen(page) == ["buy milk", "call mum", "milk tea"]
+    box.press_sequentially("i")
+    assert notes_on_screen(page) == ["buy milk", "milk tea"]
+    box.press_sequentially("lk t")
+    assert notes_on_screen(page) == ["milk tea"]
+    box.press("Backspace")
+    box.press("Backspace")
     assert notes_on_screen(page) == ["buy milk", "milk tea"]
     search(page, "mum")
     assert notes_on_screen(page) == ["call mum"]
